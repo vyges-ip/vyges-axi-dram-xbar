@@ -15,7 +15,7 @@
   ],
   "maturity": "prototype",
   "created": "2026-06-24T05:30:00Z",
-  "updated": "2026-06-24T16:21:45Z",
+  "updated": "2026-06-24T16:22:47Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges-ip/vyges-axi-dram-xbar",
@@ -28,12 +28,16 @@
   "dependencies": [
     {
       "name": "pulp-platform-axi",
-      "scope": "rtl",
+      "scope": [
+        "rtl"
+      ],
       "note": "axi_xbar + axi_dw_converter + include/axi macros"
     },
     {
       "name": "pulp-platform-common_cells",
-      "scope": "rtl",
+      "scope": [
+        "rtl"
+      ],
       "note": "rr_arb_tree, spill_register, cf_math_pkg, \u2026"
     }
   ],
