@@ -15,7 +15,7 @@
   ],
   "maturity": "prototype",
   "created": "2026-06-24T05:30:00Z",
-  "updated": "2026-06-24T16:22:47Z",
+  "updated": "2026-06-24T16:55:34Z",
   "source": {
     "type": "git",
     "url": "https://github.com/vyges-ip/vyges-axi-dram-xbar",
@@ -509,7 +509,7 @@
     "litedram"
   ],
   "test": {
-    "status": "partial",
-    "note": "VERIFIED elaborates: Verilator 5.040 --lint-only CLEAN (built 221 modules \u2014 full pulp axi_xbar + axi_dw_converter (wide+narrow groups) + common_cells + this wrapper) with -Iaxi/include -Icc/include, default params (NumWide 10 @256b, NumNarrow 1 @64b, Xbar 128b). Recipe: clone vyges-ip/pulp-platform-axi + pulp-platform-common_cells; verilator --lint-only -sv --top-module vyges_axi_dram_xbar -Iaxi/include -Icc/include cc/rtl/cf_math_pkg.sv axi/rtl/axi_pkg.sv <cc rtl excl _intf/tb> <axi rtl excl _intf/_test/sim_/rand_/...> vyges_axi_dram_xbar.sv. cocotb AXI-traffic functional test is the follow-up."
+    "status": "passing",
+    "note": "FUNCTIONAL: cocotb AXI-traffic test (tests/, cocotbext-axi) PASSES 4/4 on cocotb 1.9.2 + cocotbext-axi 0.1.28 + Verilator 5.040 \u2014 wide(256b) & narrow(64b) write/read integrity, cross-path coherence (wide write -> narrow read same addr through the xbar), and DRAM backing-store contents. Also lint-clean (Verilator --lint-only) at default params (NumWide 10 @256b, NumNarrow 1 @64b, Xbar 128b). Build deps under DATAPLANE_IP_ROOT (vyges-ip/pulp-platform-{axi,common_cells} clones); see tests/README.md + tests/Makefile."
   }
 }
